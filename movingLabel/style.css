@@ -1,0 +1,133 @@
+:root {
+    --bg_color : black;
+    --color : white;
+    --border : pink ;
+    --border1 : red ;
+}
+
+.white {
+    --bg_color : aliceblue;
+    --color : black;
+    --border : purple ;
+    --border1 : darkblue; 
+}
+
+* {
+    margin : 0 ;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    font-family: sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg_color);
+    transition: 1s ease-in-out;
+}
+
+.form {
+    width: 500px;
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap : 25px;
+}
+.fuck {
+    position: relative;
+}
+.input {
+    width: 100%;
+    font-size: 2rem;
+    padding: 1rem;
+    background-color: var(--bg_color);
+    border: 5px solid var(--border);
+    border-radius: 10px;
+    z-index: 0;
+    outline: none;
+    color: var(--color);
+}
+
+label {
+   position: absolute;
+   top : 15px;
+   left: 15px;
+   transition: 0.1s ease-in-out;
+   font-size: 1.5rem;
+   padding: 0.5rem;
+   background-color: var(--bg_color) ; 
+   border-radius: 15px;
+   color : var(--color);
+   z-index: 11111;
+   cursor: text;
+}
+
+.input:focus {
+    outline: none;
+    border-color : var(--border1);
+}
+
+.input:focus ~ label, .input:valid ~ label {
+    transform: translate(-5px , -35px) scale(0.8);
+    z-index: 111;
+}
+
+button {
+    background-color: aqua;
+    font-size: 1.5rem;
+    padding: 1rem;
+    border-radius: 15px;
+}
+
+/* Socials */
+.main-social {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 90%;
+    height: 100px;
+}
+
+.socials {
+    background-color: var(--accent);
+
+    border-radius: 50%;
+    position: relative;
+    height: 50px;
+    width: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid transparent;
+    cursor: pointer;
+}
+a {
+color: white;
+}
+.socials:hover {
+    border-color: black;
+}
+.socials::before {
+    content: attr(data-social);
+    position: absolute;
+    width: 80px;
+    height: 30px;
+    background-color : var(--accent);
+    color: white;
+    transition: 0.5s cubic-bezier(0.32,-0.48, 0, 1.39);
+    opacity: 0;
+    border-radius: 20px;
+    transform: rotate(-30deg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.socials:hover::before {
+    opacity: 1;
+    transform: translateY(-45px) rotate(0deg);
+}

@@ -1,0 +1,40 @@
+body {
+    overflow: scroll;
+}
+
+.cards {
+    height: 80vh;
+    width: 50%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: auto;
+    margin-top: 50px;
+}
+
+.card {
+    height: 300px;
+    width: 200px;
+    background-color: rgb(171, 191, 197);
+    display: flex;
+    justify-content: center;
+    /* align-items: center; */
+    overflow: hidden;
+    border-radius: 1.5rem;
+}
+p {
+    transition-timing-function: ease-out ;
+    transition-duration: 1s;
+    position: relative;
+    bottom: -300px;
+    padding-left: 1rem;
+    color: blue;
+}
+.card:hover p {
+    transform: translateY(-100px);
+    
+}
+.card:hover {
+    box-shadow: 5px 5px 10px black;
+}
